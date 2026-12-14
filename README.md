@@ -1,4 +1,4 @@
-# AltRouteSim 🚗🛣️
+# AltRouteSim 
 
 **AltRouteSim** is a high-performance C++ based traffic simulation engine that visualizes vehicle movement on road networks using OpenGL and GLFW. It supports shortest path routing via Dijkstra, dynamic vehicle rendering based on real-time ML predictions, and supports OSM (OpenStreetMap) or CSV-based map data.
 
@@ -77,19 +77,19 @@ AltRouteSim/
 ---
 
 ##  How to Run
-- 1.Install Dependencies
+1. Install Dependencies
 ```bash 
 sudo apt update
 sudo apt install build-essential cmake libglfw3-dev libglew-dev libglm-dev python3 python3-pip
 ```
-- 2.Build the Project
+2. Build the Project
 ```bash 
 mkdir build
 cd build
 cmake ..
 make
 ```
-- 3.Set Up and Train ML Model
+3. Set Up and Train ML Model
 ```bash
 python3 -m venv venv
 source venv/bin/activate
@@ -99,7 +99,7 @@ python3 train_model.py   # Generates model.pkl from travel_log.csv
 ```
 ML model classifies vehicles into traffic severity classes (0 = Green, 1 = Yellow, 2 = Red).The model is loaded by C++ using PyBind11.
 
-- 4.Run Simulation
+4. Run Simulation
 ```bash
 ./build/AltRouteSim
 ```
@@ -110,7 +110,7 @@ The window will launch showing:
 
 ---
 
-### 🔁 Sample Input (data/nodes.csv and data/edges.csv)
+###  Sample Input (data/nodes.csv and data/edges.csv)
 ```bash
 # data/nodes.csv
 id,x,y
@@ -125,7 +125,7 @@ from,to,length
 ...
 ```
 ---
-### 🌐 OSM Support
+###  OSM Support
 Convert .osm (OpenStreetMap XML) to CSV using:
 ```bash
 cd scripts/
@@ -135,7 +135,7 @@ Outputs nodes.csv and edges.csv in data/ folder
 Compatible with Graph::loadFromCSV() method
 
 ---
-### 📤 Output Logs
+###  Output Logs
 - log.txt — readable route summaries and timestamps
 - log.csv — structured logs:
 ```bash
